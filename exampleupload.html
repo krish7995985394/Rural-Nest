@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Rent Upload</title>
+     <style>
+
+        body {
+       background: url('house2.jpg') no-repeat;
+            background-size:cover;
+            position: relative;
+            height:100%;
+           
+            z-index:-1;
+            
+            
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+           
+             
+        }
+        .background {
+           
+            
+        }
+
+
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding:5px;
+            text-align: center;
+
+           
+        }
+
+        main {
+            margin:10px;
+            overflow:auto;
+            display: flex;
+            justify-content:center;
+            align-items: center;
+             height: 100%;
+           backdrop-filter:blur(0px);
+          
+        }
+
+        .upload-form {
+             padding: 20px;
+            border-radius: 8px;
+             box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+            border:2px solid;
+
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .upload-form h2 {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            color: #333;
+        }
+
+        .upload-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color:white;
+        }
+
+        .upload-form input[type="text"],
+        .upload-form textarea,
+        .upload-form input[type="file"] {
+            width: 500px;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            border:2px solid;
+        }
+
+        .upload-form textarea {
+            resize: vertical;
+        }
+
+        .upload-form button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .upload-form button:hover {
+            background-color: #45a049;
+        }
+
+        
+        @media (max-width: 768px) {
+            .upload-form {
+                padding: 15px;
+            }
+
+            .upload-form h2 {
+                font-size: 1.2em;
+            }
+
+            .upload-form button {
+                padding: 12px 18px;
+                font-size: 14px;
+                
+            }
+        }
+
+               .hidden {
+            display: none;
+        }
+
+           </style>
+</head>
+<body>
+    <header>
+        <h1>House Details</h1>
+    </header>
+    <main>
+        <section class="upload-form">
+            <h2>Upload Photos and Details</h2>
+            <form action="houseownerupload.php" method="POST">
+                <label for="property-title">Property Title:</label>
+                <input type="text" id="property-title" name="propertytitle" required>
+
+                <label for="Phonenumber">Phone Number:</label>
+                <input type="text" id="phonember" name="phonenumber" required>
+
+                                    
+                <label for="Pannumber">Pan Card Number:</label>
+                <input type="text" id="pannumber" name="pancardnumber" required>
+
+                <label for="adhar number">Adhar Number:</label>
+                <input type="text" id="adhar number" name="adharnumber" required>
+
+                <label for="address">Address:</label>
+                <input type="text" id="address" name="address" required>
+                
+                <label for="nearbylocation">Near By Location (Landmark) :</label>
+                <input type="text" id="nearbyloation" name="nearbylocation" required>
+
+                <label for="room">Upload Room photo:</label>
+                <input type="file" name="room" id="room" required>
+                 
+                  <label for="room2">Upload Room photo:</label>
+                <input type="file" name="room2" id="room2" required>
+
+                <input type="submit" name="submit" value="Submit"/>
+
+               
+                </div><br>
+                </form>
+        </section>
+    </main>
+    <script>
+        const fullHouseRadio = document.getElementById('full-house');
+        const pgHostelRadio = document.getElementById('pg-hostel');
+        const bhkOptions = document.getElementById('bhk-options');
+        const pgHostelOptions = document.getElementById('pg-hostel-options');
+        const rk1Radio = document.getElementById('rk-1');
+        const bhk1Radio = document.getElementById('bhk-1');
+        const bhk2Radio = document.getElementById('bhk-2');
+        const bhk3Radio = document.getElementById('bhk-3');
+        const imageLabel = document.getElementById('image-label');
+        const propertyImage = document.getElementById('property-image');
+
+        fullHouseRadio.addEventListener('change', () => {
+            bhkOptions.classList.remove('hidden');
+            pgHostelOptions.classList.add('hidden');
+            imageLabel.classList.add('hidden');
+            propertyImage.classList.add('hidden');
+        });
+
+        pgHostelRadio.addEventListener('change', () => {
+            bhkOptions.classList.add('hidden');
+            pgHostelOptions.classList.remove('hidden');
+            imageLabel.classList.remove('hidden');
+            propertyImage.classList.remove('hidden');
+            propertyImage.setAttribute('multiple', false);
+            propertyImage.setAttribute('required', true);
+        });
+
+        rk1Radio.addEventListener('change', () => {
+            updateImageInput(3);
+        });
+
+        bhk1Radio.addEventListener('change', () => {
+            updateImageInput(3);
+        });
+
+        bhk2Radio.addEventListener('change', () => {
+            updateImageInput(4);
+        });
+
+        bhk3Radio.addEventListener('change', () => {
+            updateImageInput(5);
+        });
+
+        function updateImageInput(count) {
+            propertyImage.setAttribute('multiple', true);
+            propertyImage.setAttribute('required', true);
+            propertyImage.setAttribute('max', count);
+            imageLabel.classList.remove('hidden');
+            propertyImage.classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
